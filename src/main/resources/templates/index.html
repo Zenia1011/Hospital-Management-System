@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Hospital Management</title>
+
+    <link rel="stylesheet"
+          th:href="@{/index.css}">
+
+</head>
+
+<body>
+
+<h1>Hospital Management System</h1>
+
+<a th:href="@{/add}" class="btn">Add Patient</a>
+
+<table>
+
+    <tr>
+
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Disease</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Actions</th>
+
+    </tr>
+
+    <tr th:each="patient : ${patients}">
+
+        <td th:text="${patient.id}"></td>
+        <td th:text="${patient.name}"></td>
+        <td th:text="${patient.age}"></td>
+        <td th:text="${patient.gender}"></td>
+        <td th:text="${patient.disease}"></td>
+        <td th:text="${patient.phone}"></td>
+        <td th:text="${patient.email}"></td>
+        <td th:text="${patient.address}"></td>
+
+        <td>
+
+            <a th:href="@{/edit/{id}(id=${patient.id})}">
+                Edit
+            </a>
+
+            |
+
+            <a th:href="@{/delete/{id}(id=${patient.id})}">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+
+</html>
