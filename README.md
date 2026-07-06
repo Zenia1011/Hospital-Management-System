@@ -40,4 +40,4 @@ A Hospital Management System built using Spring Boot, Thymeleaf, Spring Data JPA
 
 ## Author
 
-Your Name
+Zenia
